@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consommation électrique · tableau de bord</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #EEF0F3; color: #14181F;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .topbar { background: #101319; color: #fff; }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 14px 20px;
+      display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+    .topbar strong { font-size: 17px; }
+    .topbar span { font-size: 13px; color: #AEB6C2; }
+    .page { max-width: 1080px; margin: 0 auto; padding: 24px 20px 40px; }
+    h2 { margin: 0 0 12px; font-size: 18px; font-weight: 700; }
+    .lead { margin: -6px 0 14px; font-size: 13px; color: #5B6472; }
+    .kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .kpi { background: #fff; border: 1px solid #CBD2DC; border-radius: 4px; padding: 14px 16px; }
+    .kpi-label { font-size: 13px; color: #5B6472; }
+    .kpi-value { margin-top: 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums; }
+    .kpi-note { margin-top: 4px; font-size: 12px; color: #5B6472; }
+    .panel { margin-top: 20px; background: #fff; border: 1px solid #CBD2DC; border-radius: 4px; padding: 18px 20px; }
+    .chart-scroll { overflow-x: auto; }
+    .chart { display: flex; align-items: flex-end; gap: 4px; min-width: 720px; padding-top: 6px; }
+    .col { flex: 1 0 26px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .bar-area { width: 100%; height: 190px; display: flex; align-items: flex-end; justify-content: center;
+      border-bottom: 1px solid #CBD2DC;
+      background-image: linear-gradient(to top, #E4E8EE 1px, transparent 1px);
+      background-size: 100% 25%; }
+    .bar { width: 70%; max-width: 26px; min-height: 2px; background: #1B4FD8; border-radius: 2px 2px 0 0; }
+    .bar.is-max { background: #FFD028; outline: 1px solid #101319; }
+    .mois { font-size: 10px; color: #5B6472; text-align: center; line-height: 1.15; white-space: nowrap; }
+    .mois span { display: block; font-size: 9px; color: #8A93A0; }
+    .duo { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 20px; }
+    .duo .panel { margin-top: 0; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; font-size: 12px; font-weight: 600; color: #5B6472; background: #F5F7FA;
+      padding: 8px 10px; border: 1px solid #CBD2DC; }
+    td { padding: 8px 10px; border: 1px solid #E4E8EE; }
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .clean-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0;
+      border-bottom: 1px solid #E4E8EE; font-size: 14px; }
+    .clean-row:last-child { border-bottom: 0; }
+    .clean-row span { color: #5B6472; }
+    footer { margin-top: 22px; font-size: 12px; color: #5B6472; }
+    @media (max-width: 640px) {
+      .kpi-value { font-size: 22px; }
+      .panel { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong>Consommation électrique</strong>
+      <span>Python · pandas · SQL · données d'exemple</span>
+    </div>
+  </header>
+
+  <main class="page">
+    <h2>Chiffres clés</h2>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Total sur 24 mois</div>
+        <div class="kpi-value">6 784 kWh</div>
+        <div class="kpi-note">sur 713 jours</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Moyenne par jour</div>
+        <div class="kpi-value">9,5 kWh</div>
+        <div class="kpi-note">hiver 16,0 · été 5,3 kWh/j</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Mois le plus élevé</div>
+        <div class="kpi-value">488 kWh</div>
+        <div class="kpi-note">déc. 2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pic journalier</div>
+        <div class="kpi-value">19,4 kWh</div>
+        <div class="kpi-note">le 27/12/2026</div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2>Consommation par mois</h2>
+      <p class="lead">Somme des kWh par mois. Le mois le plus élevé est en jaune.</p>
+      <div class="chart-scroll">
+        <div class="chart"><div class="col"><div class="bar-area"><div class="bar" style="height:96%" title="janv. 2025 : 466,3 kWh"></div></div><div class="mois">janv.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:88%" title="févr. 2025 : 430,1 kWh"></div></div><div class="mois">févr.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:77%" title="mars 2025 : 374,7 kWh"></div></div><div class="mois">mars<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:53%" title="avr. 2025 : 256,1 kWh"></div></div><div class="mois">avr.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:40%" title="mai 2025 : 196,2 kWh"></div></div><div class="mois">mai<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:29%" title="juin 2025 : 139,8 kWh"></div></div><div class="mois">juin<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:32%" title="juil. 2025 : 156,9 kWh"></div></div><div class="mois">juil.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:33%" title="août 2025 : 163,0 kWh"></div></div><div class="mois">août<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:30%" title="sept. 2025 : 147,4 kWh"></div></div><div class="mois">sept.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:44%" title="oct. 2025 : 216,7 kWh"></div></div><div class="mois">oct.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:74%" title="nov. 2025 : 358,8 kWh"></div></div><div class="mois">nov.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:99%" title="déc. 2025 : 483,6 kWh"></div></div><div class="mois">déc.<span>25</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:91%" title="janv. 2026 : 445,6 kWh"></div></div><div class="mois">janv.<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:96%" title="févr. 2026 : 466,0 kWh"></div></div><div class="mois">févr.<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:79%" title="mars 2026 : 387,6 kWh"></div></div><div class="mois">mars<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:48%" title="avr. 2026 : 236,4 kWh"></div></div><div class="mois">avr.<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:35%" title="mai 2026 : 172,4 kWh"></div></div><div class="mois">mai<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:32%" title="juin 2026 : 158,3 kWh"></div></div><div class="mois">juin<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:35%" title="juil. 2026 : 168,4 kWh"></div></div><div class="mois">juil.<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:32%" title="août 2026 : 156,7 kWh"></div></div><div class="mois">août<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:30%" title="sept. 2026 : 144,7 kWh"></div></div><div class="mois">sept.<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:47%" title="oct. 2026 : 227,1 kWh"></div></div><div class="mois">oct.<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar" style="height:70%" title="nov. 2026 : 343,5 kWh"></div></div><div class="mois">nov.<span>26</span></div></div><div class="col"><div class="bar-area"><div class="bar is-max" style="height:100%" title="déc. 2026 : 487,7 kWh"></div></div><div class="mois">déc.<span>26</span></div></div></div>
+      </div>
+    </section>
+
+    <div class="duo">
+      <section class="panel">
+        <h2>5 jours de plus forte consommation</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th class="num">Consommation</th><th class="num">Écart à la moyenne</th></tr></thead>
+            <tbody><tr><td>27/12/2026</td><td class='num'>19,4 kWh</td><td class='num'>+104 %</td></tr><tr><td>24/02/2026</td><td class='num'>19,1 kWh</td><td class='num'>+100 %</td></tr><tr><td>20/02/2026</td><td class='num'>19,0 kWh</td><td class='num'>+100 %</td></tr><tr><td>15/02/2025</td><td class='num'>18,9 kWh</td><td class='num'>+99 %</td></tr><tr><td>21/02/2026</td><td class='num'>18,9 kWh</td><td class='num'>+98 %</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Ce que le script a nettoyé</h2>
+        <div class="clean-row"><span>Lignes lues</span><strong class="num">740</strong></div><div class="clean-row"><span>Dates invalides</span><strong class="num">2</strong></div><div class="clean-row"><span>Valeurs manquantes</span><strong class="num">9</strong></div><div class="clean-row"><span>Doublons retirés</span><strong class="num">8</strong></div><div class="clean-row"><span>Valeurs négatives</span><strong class="num">4</strong></div><div class="clean-row"><span>Valeurs aberrantes (> 80 kWh)</span><strong class="num">4</strong></div><div class="clean-row"><span>Lignes retenues</span><strong class="num">713</strong></div>
+      </section>
+    </div>
+
+    <footer>Données d'exemple, à remplacer par un export Linky / Enedis. Tableau de bord généré par analyse.py.</footer>
+  </main>
+</body>
+</html>
